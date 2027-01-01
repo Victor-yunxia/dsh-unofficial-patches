@@ -1,8 +1,8 @@
-# Draft — not published
-
-- **Title**: Community plugin feedback: read-only “Session mode guide” settings page (dsh-session-mode-guide, targeting 0.4.1-alpha.2)
-- **Suggested category**: Category to be selected by the user (the currently enabled official Discussions categories could not be confirmed; none is invented)
-- **Status**: Draft, not published
+- **Published title**: Community plugin feedback: read-only “Session mode guide” settings page (dsh-session-mode-guide, targeting 0.4.1-alpha.2)
+- **Discussion URL**: https://github.com/deepseek-ai/deepseek-harness/discussions/17221
+- **Category**: Q&A
+- **Published at**: 2027-01-02 00:51 GMT+8
+- **Original poster**: Victor-yunxia
 
 ---
 
@@ -29,7 +29,15 @@ The plugin therefore registers a new, standalone read-only settings page instead
 - Target baseline: DSH `0.4.1-alpha.2` (`engines.dsh` in `package.json`).
 - So far there are only offline structural tests and a real React server-render smoke check. It has **not** been installed or verified live in `0.4.1-alpha.2`, and has **not** been installed into any DSH profile.
 - The Computer Use preferences paragraph stays scoped to the upstream wording for `0.4.1-alpha.1`; it does not extrapolate to other versions or Desktop.
-- Not published to npm; this Discussion is not published yet; no official recognition or endorsement.
+- Not published to npm; no official recognition or endorsement.
+
+## Unverified items (as of publication)
+
+- The plugin has not been installed or enabled in any DSH profile and has not run in the `0.4.1-alpha.2` GUI.
+- Only offline structural tests (6/6 passing) and one real React server-render smoke check have been run; these are not live UI verification.
+- Still unverified: actual install/load and Settings navigation placement, rendered page, live switching across all eight languages, light/dark themes, 320/390 px widths, icon decoding and list legibility, and install/uninstall cleanup.
+- The Computer Use text quotes upstream documentation scoped to `npm/Web 0.4.1-alpha.1`; runtime switch behavior on `0.4.1-alpha.2` or Desktop has not been verified.
+- No npm publication, no core PR, no official recognition or endorsement, and no screenshots or performance data.
 
 ## Repository and plugin path
 
@@ -39,7 +47,7 @@ The plugin therefore registers a new, standalone read-only settings page instead
 
 ## Disclaimer
 
-This is an unofficial community project. It is not an official DeepSeek plugin and is not endorsed by DeepSeek. No core PR was submitted, and no npm or official plugin-marketplace publication is promised.
+This is an unofficial community project. It is not an official DeepSeek plugin and is not endorsed by DeepSeek. No core PR was submitted, and no npm or official-plugin-marketplace publication is promised.
 
 ## Questions for feedback
 

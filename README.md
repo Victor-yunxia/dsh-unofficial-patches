@@ -2,7 +2,7 @@
 
 Unofficial, community-made patches and a community plugin for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness).
 
-> **Disclaimer**: This repository is an unofficial community project. It is not affiliated with, endorsed by, or maintained by DeepSeek. DeepSeek Harness is MIT-licensed; this repository carries patch files, a community plugin bundle, and field notes that apply on top of the upstream source. No official merge, release, npm publication, Discussion publication, or website deployment is claimed.
+> **Disclaimer**: This repository is an unofficial community project. It is not affiliated with, endorsed by, or maintained by DeepSeek. DeepSeek Harness is MIT-licensed; this repository carries patch files, a community plugin bundle, and field notes that apply on top of the upstream source. No official merge, release, npm publication, or website deployment is claimed. A community Q&A thread has been posted for feedback; it does not imply official endorsement or adoption.
 
 ## Community plugin
 
@@ -13,14 +13,14 @@ This repository now holds both the original patch archive and an installable com
 - **No core changes**: the bundle does not modify core packages or replace the built-in **Session modes** page.
 - **Why not an inline hint inside the built-in page**: the built-in Session modes settings page does not expose a usable child slot for third-party plugins, so this community plugin registers its own settings page instead.
 - **Install**: in the DSH Web GUI open **Plugins → Add plugin** and select the `plugins/dsh-session-mode-guide/` directory.
-- **Status**: only offline structural tests and a real React server-render smoke check have been run. It has **not** been installed into a DSH profile, **not** been run live in `0.4.1-alpha.2`, **not** been published to npm, and **no** Discussion has been posted.
+- **Status**: target baseline is DSH `0.4.1-alpha.2`; the current runtime environment used for inspection is `0.4.1-alpha.1`. Only offline structural tests (6/6) and a real React server-render smoke check have been run. It has **not** been installed into any DSH profile, **not** been run live in `0.4.1-alpha.2`, and **not** been published to npm. Actual GUI rendering, live switching across eight languages, light/dark themes, narrow widths, icon display, and install/uninstall cleanup remain unverified. No core PR has been submitted. A community Q&A feedback thread has been posted: https://github.com/deepseek-ai/deepseek-harness/discussions/17221 — it does not imply official recognition, adoption, or endorsement.
 - **Original patch archive**: `DSH-P0UI-P1a.patch` is kept as background and provenance for the earlier inline-hint and docs-clarification work. It is not a basis for submitting a core PR to the upstream repository.
-- **Discussion drafts**: `discussion/zh.md` and `discussion/en.md` are unpublished drafts for community feedback (marked as drafts).
+- **Discussion record**: `discussion/zh.md` and `discussion/en.md` are the published record of the Q&A Discussion: https://github.com/deepseek-ai/deepseek-harness/discussions/17221.
 
 ## Contents
 
 - `plugins/dsh-session-mode-guide/` — installable community plugin bundle (package.json, client.js, index.js, cordis.patch.yml, icon.svg, locale/, README.md, README.zh.md, docs/, test/).
-- `discussion/zh.md`, `discussion/en.md` — unpublished Chinese and English GitHub Discussion drafts.
+- `discussion/zh.md`, `discussion/en.md` — Chinese and English record of the published Q&A Discussion (https://github.com/deepseek-ai/deepseek-harness/discussions/17221).
 - `DSH-P0UI-P1a.patch` — archived patch against `deepseek-ai/deepseek-harness` `master` (`361c7c02f1cdfd9afb63042cbbdf7f909d127754`): 12 files changed, +118 / −13.
 - `DSH-P0UI-P1a-实施完成报告.md` — implementation report (Chinese) for the archived patch: change list, test commands/results, i18n key list, unverified items, and scope declaration.
 

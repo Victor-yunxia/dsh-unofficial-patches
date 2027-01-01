@@ -58,4 +58,4 @@ npm run pack:check
 
 再按需要发布 npm 包，并考虑在插件市场提交或在 GitHub Discussions 介绍。
 
-当前状态：插件源码已放在公开仓库 `Victor-yunxia/dsh-unofficial-patches` 的 `plugins/dsh-session-mode-guide/` 下；**尚未**发布 npm，**尚未**安装到正在运行的 DSH profile，**尚未**发布 Discussion，**尚未**在 DSH `0.4.1-alpha.2` 实机运行验证。详见[实现说明](docs/implementation-notes.md)。
+当前状态：插件源码已放在公开仓库 `Victor-yunxia/dsh-unofficial-patches` 的 `plugins/dsh-session-mode-guide/` 下；社区 Q&A 反馈帖已发布：https://github.com/deepseek-ai/deepseek-harness/discussions/17221 （不代表官方认可或采用）；**尚未**发布 npm，**尚未**安装到正在运行的 DSH profile，**尚未**在 DSH `0.4.1-alpha.2` 实机运行验证。详见[实现说明](docs/implementation-notes.md)。

@@ -1,8 +1,8 @@
-# 草稿，未发布
-
-- **标题**：社区插件分享与请教：在设置中新增只读「会话模式指南」页（dsh-session-mode-guide，面向 0.4.1-alpha.2）
-- **建议分类**：分类待用户选择（无法确认官方 Discussions 当前启用的分类，不自行编造）
-- **状态**：草稿，未发布
+- **实际帖子标题**：Community plugin feedback: read-only “Session mode guide” settings page (dsh-session-mode-guide, targeting 0.4.1-alpha.2)
+- **Discussion 链接**：https://github.com/deepseek-ai/deepseek-harness/discussions/17221
+- **分类**：Q&A
+- **发布时间**：2027-01-02 00:51 GMT+8
+- **原始发布账号**：Victor-yunxia
 
 ---
 
@@ -29,7 +29,15 @@
 - 目标基线：DSH `0.4.1-alpha.2`（`package.json` 的 `engines.dsh`）。
 - 当前只有离线结构测试和一次真实 React 服务端渲染冒烟；**尚未**在 `0.4.1-alpha.2` 实机安装验证，也**尚未**安装到任何 DSH profile。
 - 自动电脑操作偏好设置的说明仍按上游文档限定的 `0.4.1-alpha.1` 范围表述，没有外推到其他版本或 Desktop。
-- 尚未发布 npm，尚未发布本 Discussion；无官方认可、无官方背书。
+- 尚未发布 npm；无官方认可、无官方背书。
+
+## 未验证事项（截至发布时）
+
+- 尚未将插件安装或启用到任何 DSH profile，尚未在目标基线 `0.4.1-alpha.2` 的实际 GUI 中运行。
+- 仅完成离线结构测试（6/6 通过）和一次真实 React 服务端渲染冒烟；这些不等同于真实界面验证。
+- 尚未验证：实际安装/加载与设置导航位置、页面实际渲染、8 种语言实时切换、浅色/深色主题、320/390 px 窄屏、图标解码与列表辨识度、安装/卸载清理。
+- Computer Use 相关说明引用的是上游文档限定在 npm/Web 0.4.1-alpha.1 范围的措辞；未验证 0.4.1-alpha.2 或 Desktop 的运行时开关行为。
+- 未发布 npm，未提交核心 PR，未获得官方认可或背书，也没有截图或性能数据。
 
 ## 仓库与插件路径
 
