@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session mode guide",
+    "description": "Adds a Session mode guide page under Settings. It repeats the Chat and Legacy mode hint, explains where their switches live, and carries the upstream version-scoped note about Computer Use preferences."
+  }
+}
