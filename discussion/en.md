@@ -47,7 +47,7 @@ The plugin therefore registers a new, standalone read-only settings page instead
 
 ## Disclaimer
 
-This is an unofficial community project. It is not an official DeepSeek plugin and is not endorsed by DeepSeek. No core PR was submitted, and no npm or official-plugin-marketplace publication is promised.
+This is an unofficial community project. It is not an official DeepSeek plugin and is not endorsed by DeepSeek. No core PR was submitted, and no npm or official plugin-marketplace publication is promised.
 
 ## Questions for feedback
 
