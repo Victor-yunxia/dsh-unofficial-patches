@@ -1,15 +1,30 @@
 # DSH Unofficial Patches
 
-Unofficial, community-made patches for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness).
+Unofficial, community-made patches and a community plugin for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness).
 
-> **Disclaimer**: This repository is unofficial and is not affiliated with, endorsed by, or maintained by DeepSeek. DeepSeek Harness is MIT-licensed; this repository only carries patch files and field notes that apply on top of the upstream source. No official merge, release, npm publication, or website deployment is claimed.
+> **Disclaimer**: This repository is an unofficial community project. It is not affiliated with, endorsed by, or maintained by DeepSeek. DeepSeek Harness is MIT-licensed; this repository carries patch files, a community plugin bundle, and field notes that apply on top of the upstream source. No official merge, release, npm publication, Discussion publication, or website deployment is claimed.
+
+## Community plugin
+
+This repository now holds both the original patch archive and an installable community plugin:
+
+- **Plugin path**: `plugins/dsh-session-mode-guide/` (`dsh-session-mode-guide`)
+- **What it adds**: a read-only **Settings → Session mode guide** page. It explains where the Chat mode / Legacy mode switches live and repeats the version-scoped Computer Use preferences note.
+- **No core changes**: the bundle does not modify core packages or replace the built-in **Session modes** page.
+- **Why not an inline hint inside the built-in page**: the built-in Session modes settings page does not expose a usable child slot for third-party plugins, so this community plugin registers its own settings page instead.
+- **Install**: in the DSH Web GUI open **Plugins → Add plugin** and select the `plugins/dsh-session-mode-guide/` directory.
+- **Status**: only offline structural tests and a real React server-render smoke check have been run. It has **not** been installed into a DSH profile, **not** been run live in `0.4.1-alpha.2`, **not** been published to npm, and **no** Discussion has been posted.
+- **Original patch archive**: `DSH-P0UI-P1a.patch` is kept as background and provenance for the earlier inline-hint and docs-clarification work. It is not a basis for submitting a core PR to the upstream repository.
+- **Discussion drafts**: `discussion/zh.md` and `discussion/en.md` are unpublished drafts for community feedback (marked as drafts).
 
 ## Contents
 
-- `DSH-P0UI-P1a.patch` — patch against `deepseek-ai/deepseek-harness` `master` (`361c7c02f1cdfd9afb63042cbbdf7f909d127754`): 12 files changed, +118 / −13.
-- `DSH-P0UI-P1a-实施完成报告.md` — implementation report (Chinese): change list, test commands/results, i18n key list, unverified items, and scope declaration.
+- `plugins/dsh-session-mode-guide/` — installable community plugin bundle (package.json, client.js, index.js, cordis.patch.yml, icon.svg, locale/, README.md, README.zh.md, docs/, test/).
+- `discussion/zh.md`, `discussion/en.md` — unpublished Chinese and English GitHub Discussion drafts.
+- `DSH-P0UI-P1a.patch` — archived patch against `deepseek-ai/deepseek-harness` `master` (`361c7c02f1cdfd9afb63042cbbdf7f909d127754`): 12 files changed, +118 / −13.
+- `DSH-P0UI-P1a-实施完成报告.md` — implementation report (Chinese) for the archived patch: change list, test commands/results, i18n key list, unverified items, and scope declaration.
 
-## What the patch changes
+## What the archived patch changes
 
 ### P0-UI — state-independent hint beside Advanced settings
 
@@ -25,7 +40,7 @@ Unofficial, community-made patches for [DeepSeek Harness (DSH)](https://github.c
 - `docs/user/guide/computer-use.md` and `computer-use.zh.md`: replaces the “three switches” lead-in with a scoped note stating that in the current npm/Web installation (`0.4.1-alpha.1`) Preferences shows only **Allow requests to use the system mouse and keyboard**; **Show live previews** appears only in the Desktop app; and **Show operation animations** requires a build with the animator executable.
 - Updates the corresponding `computer-use.i18n.yaml` and `README.i18n.yaml` section hashes.
 
-## How to apply
+## How to apply the archived patch
 
 ```sh
 git clone https://github.com/deepseek-ai/deepseek-harness.git
@@ -34,9 +49,9 @@ git checkout 361c7c02f1cdfd9afb63042cbbdf7f909d127754
 git apply /path/to/DSH-P0UI-P1a.patch
 ```
 
-Then run the upstream repository's normal install, typecheck, lint, i18n pairing, and test commands on a complete checkout.
+Then run the upstream repository's normal install, typecheck, lint, i18n pairing, and test commands on a complete checkout. The patch is archived background material, not a core contribution submitted upstream.
 
-## Verification notes
+## Verification notes for the archived patch
 
 Local verification performed in a sparse, equivalent Vitest environment:
 
@@ -47,7 +62,7 @@ Local verification performed in a sparse, equivalent Vitest environment:
 - Patch application check on a clean baseline copy succeeded with 12 files changed, 118 insertions, 13 deletions.
 - i18n pairing hashes were recomputed using the repository's `translation-pairing-record` algorithm and match for the changed sections.
 
-Not verified / pending:
+Not verified / pending for the archived patch:
 
 - Full-repository `pnpm install`, root `pnpm run typecheck`, `pnpm run test:gui`, lint, full i18n gate, and real CI (no complete checkout / GitHub auth unavailable at the time).
 - Translations for 7 languages (including English wording) are drafts pending author/translator review.
@@ -56,4 +71,4 @@ Not verified / pending:
 
 ## Rollback
 
-Ordinary `git apply -R` / `git revert`; no schema, migration, or persisted data changes.
+The archived patch can be removed with `git apply -R` / `git revert`; it has no schema, migration, or persisted data changes. The community plugin can be removed by uninstalling/disabling the bundle in the profile where it is installed.
