@@ -1,0 +1,330 @@
+diff --git a/docs/user/guide/computer-use.i18n.yaml b/docs/user/guide/computer-use.i18n.yaml
+index b5394b5..9ddca35 100644
+--- a/docs/user/guide/computer-use.i18n.yaml
++++ b/docs/user/guide/computer-use.i18n.yaml
+@@ -15,8 +15,8 @@
+   en: df40af8c8c93826c
+   zh: e2898381871f7451
+ /computer-use/usage-tips-and-preferences:
+-  en: 0024f2b619d40e00
+-  zh: 1b664e6a6e5df3f6
++  en: 0a33f5023f219174
++  zh: f43af6b30cfa8cdc
+ /computer-use/building-from-source-permissions-and-security:
+   en: a2d16ee9f284458e
+   zh: 28ffa5b3476413d4
+diff --git a/docs/user/guide/computer-use.md b/docs/user/guide/computer-use.md
+index fa5a7d3..aa87786 100644
+--- a/docs/user/guide/computer-use.md
++++ b/docs/user/guide/computer-use.md
+@@ -48,7 +48,7 @@ Before granting access, check that the app supports automated control and that i
+ 
+ Choose **Agent Mode** for tasks that combine authorized apps with other tools, such as collecting figures from an app and preparing a report. Legacy and Minimal modes provide the `cua_run_code` tool with a persistent `cua` object.
+ 
+-On the **Computer use** plugin page, **Preferences** lets you adjust three switches:
++On the **Computer use** plugin page, **Preferences** lets you adjust the following switches. In the current npm/Web installation (0.4.1-alpha.1), **Preferences** shows only **Allow requests to use the system mouse and keyboard**. **Show live previews** appears only in the Desktop app, and **Show operation animations** requires a build that includes the animator executable.
+ 
+ - **Show live previews** (on by default in Desktop) — shows live window previews of controlled apps inside DSH.
+ - **Show operation animations** (on by default) — draws a border and virtual pointer on operated windows. Turn it off if a task needs precise timing, rapid input, or lower overhead.
+diff --git a/docs/user/guide/computer-use.zh.md b/docs/user/guide/computer-use.zh.md
+index dd55314..19af9fe 100644
+--- a/docs/user/guide/computer-use.zh.md
++++ b/docs/user/guide/computer-use.zh.md
+@@ -48,7 +48,7 @@
+ 
+ 需要配合其他工具操作已授权的应用时，例如从应用里收集数据并整理成报告，建议使用**智能体模式**。传统模式和极简模式会提供 `cua_run_code` 工具以及持久保留的 `cua` 对象。
+ 
+-在**自动电脑操作**插件详情页的**偏好设置**中，可以按需调整三个开关：
++在**自动电脑操作**插件详情页的**偏好设置**中，可以按需调整以下开关。当前 npm/Web 安装（0.4.1-alpha.1）下，偏好设置只显示**允许请求使用系统鼠标和键盘**；**显示实时预览**仅在桌面端出现；**显示操作动画**需要带 animator 可执行文件的构建。
+ 
+ - **显示实时预览**（桌面端默认开启）：在 DSH 中实时预览正在被操作的应用窗口。
+ - **显示操作动画**（默认开启）：在被操作的窗口上显示边框和虚拟指针。如果任务对时机要求精确、需要快速连续输入，或想减少性能开销，可以关闭此项。
+diff --git a/packages/client/ui-agent-preset/README.i18n.yaml b/packages/client/ui-agent-preset/README.i18n.yaml
+index e86ffd8..48304b5 100644
+--- a/packages/client/ui-agent-preset/README.i18n.yaml
++++ b/packages/client/ui-agent-preset/README.i18n.yaml
+@@ -15,8 +15,8 @@
+   en: d152484eb41ac6b4
+   zh: b3ad7867f23dad1c
+ /deepseek-ai-dsh-client-ui-agent-preset/use-this-package:
+-  en: 1d42c18256443ec2
+-  zh: f40cf662e3630df2
++  en: bbc3d89b7e6560f9
++  zh: 09a6a42805c066c3
+ /deepseek-ai-dsh-client-ui-agent-preset/understand-the-implementation:
+   en: d3c847004d47988d
+   zh: 1cef78e25e72e29c
+diff --git a/packages/client/ui-agent-preset/README.md b/packages/client/ui-agent-preset/README.md
+index 280ccde..da57b35 100644
+--- a/packages/client/ui-agent-preset/README.md
++++ b/packages/client/ui-agent-preset/README.md
+@@ -27,7 +27,7 @@ Choose Agent Mode or Chat mode for a Web or Desktop session, set the default for
+ 
+ In **Settings → Session modes**, Agent Mode appears first and is the default for new tasks. It can write code, draft documents, analyze data and, with Computer Use enabled, work in apps you authorize. Select a card to set the new-task default and apply it to the current blank task. If a deployment has no default, the new-task picker shows **Choose a mode**. **Show coding view** is independent.
+ 
+-Open **Advanced settings** beside **Built-in**. The panel lists Chat first and Legacy second. Turn **Enable Chat mode** on or off independently. Until you set the switch, it turns on when you use a Chat session or open an imported DeepSeek conversation with no mode set. If Chat is the default, select another default before turning it off. Turning it off clears a pending Chat choice and switches the current blank Chat task to the available default. Existing conversations keep their mode. Once you turn Chat off, opening an old chat or an imported conversation leaves it off.
++Open **Advanced settings** beside **Built-in**. The panel lists Chat first and Legacy second. A short note beside **Advanced settings** says that Chat mode and Legacy mode (formerly Standard mode) can be enabled or disabled in **Advanced settings**; the note stays the same whatever the switches are set to. Turn **Enable Chat mode** on or off independently. Until you set the switch, it turns on when you use a Chat session or open an imported DeepSeek conversation with no mode set. If Chat is the default, select another default before turning it off. Turning it off clears a pending Chat choice and switches the current blank Chat task to the available default. Existing conversations keep their mode. Once you turn Chat off, opening an old chat or an imported conversation leaves it off.
+ 
+ Turn on **Enable legacy mode (formerly Standard mode)** to add Legacy to the picker and settings cards. The switch is off by default. When you disable Legacy, the Host chooses the default for new tasks. The shipped profile uses Agent Mode if Legacy was selected. When the switch turns off, the picker drops pending choices governed by the switch. A blank task using one of these modes follows the refreshed default if the Host supplies one. Enabling Legacy preserves the current effective default, including a custom mode. A refused update leaves the saved setting in place and shows an error. Custom modes remain available in their own group.
+ 
+diff --git a/packages/client/ui-agent-preset/README.zh.md b/packages/client/ui-agent-preset/README.zh.md
+index 05fce38..fecbe0e 100644
+--- a/packages/client/ui-agent-preset/README.zh.md
++++ b/packages/client/ui-agent-preset/README.zh.md
+@@ -27,7 +27,7 @@ kind: "package-reference"
+ 
+ 在**设置 → 会话模式**中，智能体模式排在首位，也是新任务的默认模式。智能体可以编写代码、撰写文档、分析数据。开启「自动电脑操作」后，它还可以操作你授权的应用。点击卡片可设置新任务的默认模式，并同步到当前空白任务。若部署没有指定默认模式，新任务的选择器会显示「选择模式」。**显示代码工作视图**独立生效。
+ 
+-点击「内置」右侧的**高级设置**，面板从上到下列出聊天模式和传统模式的开关。可以单独打开或关闭**启用聊天模式**。在你手动设置之前，使用聊天模式或打开从 DeepSeek 导入且尚未选择模式的对话，都会自动打开该开关。若聊天模式是默认模式，请先选择其他默认模式再关闭。关闭后会清除暂存的聊天模式选择，当前空白聊天任务会切换到可用的默认模式。已开始的对话保留原模式。打开旧聊天或导入的对话时，开关仍保持关闭。
++点击「内置」右侧的**高级设置**，面板从上到下列出聊天模式和传统模式的开关。**高级设置**旁有一行短提示：聊天模式、传统模式（原标准模式）可在「高级设置」中启用或关闭。无论开关当前是开启还是关闭，这行提示都不变。可以单独打开或关闭**启用聊天模式**。在你手动设置之前，使用聊天模式或打开从 DeepSeek 导入且尚未选择模式的对话，都会自动打开该开关。若聊天模式是默认模式，请先选择其他默认模式再关闭。关闭后会清除暂存的聊天模式选择，当前空白聊天任务会切换到可用的默认模式。已开始的对话保留原模式。打开旧聊天或导入的对话时，开关仍保持关闭。
+ 
+ 打开**启用传统模式（原标准模式）**开关，选择器和设置页就会增加传统模式。该开关默认关闭。关闭开关时，由 Host 确定新任务的默认模式。在内置配置中，若传统模式是默认模式，关闭开关后改用智能体模式。关闭开关时，选择器会清除由该开关控制的暂存选择。若刷新后的列表提供了默认模式，当前使用这些模式的空白任务也会切换到该模式。启用传统模式时保留当前生效的默认模式，包括自定义模式。若更新被拒绝，保留已保存的设置并显示错误。自定义模式仍可在独立分组中选择。
+ 
+diff --git a/packages/client/ui-agent-preset/src/client/AgentPresetSection.module.css b/packages/client/ui-agent-preset/src/client/AgentPresetSection.module.css
+index 50c5403..6b0b4d0 100644
+--- a/packages/client/ui-agent-preset/src/client/AgentPresetSection.module.css
++++ b/packages/client/ui-agent-preset/src/client/AgentPresetSection.module.css
+@@ -20,6 +20,14 @@
+   margin-left: auto;
+ }
+ 
++.advancedHint {
++  flex-basis: 100%;
++  margin: 0;
++  color: var(--dsw-alias-label-tertiary);
++  font-size: 12px;
++  line-height: 18px;
++}
++
+ .advancedButton[aria-expanded='true'],
+ .advancedButton:focus-visible {
+   color: var(--dsw-alias-label-primary);
+diff --git a/packages/client/ui-agent-preset/src/client/AgentPresetSection.tsx b/packages/client/ui-agent-preset/src/client/AgentPresetSection.tsx
+index 2ce9b4d..a1fbef1 100644
+--- a/packages/client/ui-agent-preset/src/client/AgentPresetSection.tsx
++++ b/packages/client/ui-agent-preset/src/client/AgentPresetSection.tsx
+@@ -202,10 +202,13 @@ export function AgentPresetSection({
+       return <section key={String(builtIn)} className={css.group}>
+         <div className={css.groupHeader}>
+           <h3 className={css.groupHead}>{t(builtIn ? 'builtInGroup' : 'customGroup')}</h3>
+-          {advanced && <AdvancedSettings t={t} useDocumentPortal={useDocumentPortal}
+-            chatEnabled={state.chatEnabled} chatIsDefault={chatIsDefault} setChat={setChat}
+-            chatDisabled={busy || state.chatWritable !== true || chatIsDefault}
+-            legacyEnabled={state.legacyEnabled} legacyDisabled={registryDisabled} setLegacy={setLegacy} />}
++          {advanced && <>
++            <AdvancedSettings t={t} useDocumentPortal={useDocumentPortal}
++              chatEnabled={state.chatEnabled} chatIsDefault={chatIsDefault} setChat={setChat}
++              chatDisabled={busy || state.chatWritable !== true || chatIsDefault}
++              legacyEnabled={state.legacyEnabled} legacyDisabled={registryDisabled} setLegacy={setLegacy} />
++            <p className={css.advancedHint}>{t('advancedSettingsHint')}</p>
++          </>}
+         </div>
+         {rows.length === 0 ? null : <ul className={cards}>
+           {rows.map((row) => {
+diff --git a/packages/client/ui-agent-preset/src/client/locales.ts b/packages/client/ui-agent-preset/src/client/locales.ts
+index f8c41e8..6d44144 100644
+--- a/packages/client/ui-agent-preset/src/client/locales.ts
++++ b/packages/client/ui-agent-preset/src/client/locales.ts
+@@ -30,6 +30,7 @@ export type AgentPresetSettingsKey =
+   | 'brokenBadge'
+   | 'switchRefused'
+   | 'advancedSettings'
++  | 'advancedSettingsHint'
+   | 'enableChat'
+   | 'chatHint'
+   | 'chatDefaultHint'
+@@ -83,6 +84,7 @@ export const en: Record<AgentPresetSettingsKey, string> = {
+ 
+   switchRefused: 'Could not switch to {name}: {reason}',
+   advancedSettings: 'Advanced settings',
++  advancedSettingsHint: 'Chat mode and Legacy mode (formerly Standard mode) can be enabled or disabled in Advanced settings.',
+   enableChat: 'Enable Chat mode',
+   chatHint: 'When enabled, you can select Chat mode for new tasks.',
+   chatDefaultHint: 'Choose another default mode before turning off Chat.',
+@@ -138,6 +140,7 @@ export const zh: Record<AgentPresetSettingsKey, string> = {
+ 
+   switchRefused: '无法切换到「{name}」：{reason}',
+   advancedSettings: '高级设置',
++  advancedSettingsHint: '聊天模式、传统模式（原标准模式）可在「高级设置」中启用或关闭。',
+   enableChat: '启用聊天模式',
+   chatHint: '启用后，可在新任务中选择聊天模式。',
+   chatDefaultHint: '请先选择其他默认模式，再关闭聊天模式',
+@@ -194,6 +197,7 @@ export const ja = {
+   'brokenBadge': '読み込みに失敗',
+   'switchRefused': '{name} に切り替えられませんでした: {reason}',
+   advancedSettings: '詳細設定',
++  advancedSettingsHint: 'チャットモード、レガシーモード（旧標準モード）は「詳細設定」で有効または無効にできます。',
+   enableChat: 'チャットモードを有効にする',
+   chatHint: '有効にすると、新しいタスクでチャットモードを選べます。',
+   chatDefaultHint: 'チャットモードを無効にするには、先に別のモードを既定に設定してください。',
+@@ -248,6 +252,7 @@ export const es = {
+ 
+   switchRefused: 'No se pudo cambiar a {name}: {reason}',
+   advancedSettings: 'Configuración avanzada',
++  advancedSettingsHint: 'Modo chat y Modo clásico (antes Modo estándar) se pueden activar o desactivar en Configuración avanzada.',
+   enableChat: 'Activar el modo chat',
+   chatHint: 'Al activarlo, podrá elegir el modo chat para las tareas nuevas.',
+   chatDefaultHint: 'Elija otro modo predeterminado antes de desactivar el modo chat.',
+@@ -304,6 +309,7 @@ export const fr = {
+ 
+   switchRefused: 'Impossible de passer à {name} : {reason}',
+   advancedSettings: 'Paramètres avancés',
++  advancedSettingsHint: 'Le mode discussion et le mode classique (anciennement Mode standard) peuvent être activés ou désactivés dans « Paramètres avancés ».',
+   enableChat: 'Activer le mode discussion',
+   chatHint: 'Une fois cette option activée, vous pouvez choisir le mode discussion pour les nouvelles tâches.',
+   chatDefaultHint: 'Choisissez un autre mode par défaut avant de désactiver le mode discussion.',
+@@ -360,6 +366,7 @@ export const de = {
+ 
+   switchRefused: 'Konnte nicht zu {name} wechseln: {reason}',
+   advancedSettings: 'Erweiterte Einstellungen',
++  advancedSettingsHint: 'Chatmodus und klassischer Modus (zuvor Standardmodus) können unter „Erweiterte Einstellungen“ aktiviert oder deaktiviert werden.',
+   enableChat: 'Chatmodus aktivieren',
+   chatHint: 'Nach der Aktivierung können Sie den Chatmodus für neue Aufgaben auswählen.',
+   chatDefaultHint: 'Wählen Sie einen anderen Standardmodus, bevor Sie den Chatmodus deaktivieren.',
+@@ -416,6 +423,7 @@ export const ru = {
+ 
+   switchRefused: 'Не удалось переключиться на {name}: {reason}',
+   advancedSettings: 'Дополнительные настройки',
++  advancedSettingsHint: 'Режим чата и классический режим (ранее «Стандартный режим») можно включить или отключить в разделе «Дополнительные настройки».',
+   enableChat: 'Включить режим чата',
+   chatHint: 'После включения режим чата можно выбрать для новых задач.',
+   chatDefaultHint: 'Перед отключением режима чата выберите другой режим по умолчанию.',
+@@ -472,6 +480,7 @@ export const pt = {
+ 
+   switchRefused: 'Não foi possível mudar para {name}: {reason}',
+   advancedSettings: 'Configurações avançadas',
++  advancedSettingsHint: 'O modo de conversa e o modo clássico (antes Modo padrão) podem ser ativados ou desativados em Configurações avançadas.',
+   enableChat: 'Ativar modo de conversa',
+   chatHint: 'Quando ativado, você pode escolher o modo de conversa para novas tarefas.',
+   chatDefaultHint: 'Escolha outro modo padrão antes de desativar o modo de conversa.',
+diff --git a/packages/client/ui-agent-preset/tests/components.client.spec.tsx b/packages/client/ui-agent-preset/tests/components.client.spec.tsx
+index 04c7aab..4a2ff3b 100644
+--- a/packages/client/ui-agent-preset/tests/components.client.spec.tsx
++++ b/packages/client/ui-agent-preset/tests/components.client.spec.tsx
+@@ -9,10 +9,11 @@
+ 
+ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+ import { afterEach, describe, expect, it, vi } from 'vitest'
+-import { bindSnapshotSelector, responsiveHooks, type ResponsiveHookOptions } from '@deepseek-ai/dsh-client-test-runtime'
++import { allowAllAccess, bindSnapshotSelector, contextMenuHook, responsiveHooks, themeHooks, type ResponsiveHookOptions } from '@deepseek-ai/dsh-client-test-runtime'
+ import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+ import type { SessionRetainInfo } from '@deepseek-ai/dsh-api-session-controller/client'
+ import type { SessionId } from '@deepseek-ai/dsh-session/types'
++import { AgentPresetSection, type AgentPresetSectionProps } from '../src/client/AgentPresetSection.tsx'
+ import { AgentPresetComposerSeat } from '../src/client/AgentPresetComposerSeat.tsx'
+ import type { AgentPresetComposerSeatProps } from '../src/client/AgentPresetComposerSeat.tsx'
+ import { AgentPresetLabel } from '../src/client/AgentPresetLabel.tsx'
+@@ -21,6 +22,7 @@ import type { PresetDisplaySource } from '@deepseek-ai/dsh-agent-preset-registry
+ import { AgentPresetSeat } from '../src/client/AgentPresetSeat.tsx'
+ import type { AgentPresetSeatProps } from '../src/client/AgentPresetSeat.tsx'
+ import type { AgentPresetSettingsState } from '../src/client/settings-store.ts'
++import type { AgentPresetSectionState } from '../src/client/section-store.ts'
+ import type { AgentPresetSeatState } from '../src/client/seat-store.ts'
+ import { en } from '../src/client/locales.ts'
+ import { brandString } from '@deepseek-ai/dsh-brand'
+@@ -891,3 +893,38 @@ describe('the session-header label', () => {
+     expect(unknown.load).not.toHaveBeenCalled()
+   })
+ })
++
++describe('AgentPresetSection Advanced settings hint', () => {
++  function renderSection(state: Partial<AgentPresetSectionState>) {
++    const translations: ReadonlyMap<string, string> = new Map(Object.entries(en))
++    const presetSettings = createSnapshotStore({ status: 'ready' as const, revision: 1, writable: true, value: {}, base: {}, user: {} })
++    const store = createSnapshotStore<AgentPresetSectionState>({ status: 'ready', error: null, saving: false, settingsRevision: 1, rows: [{ id: 'ptc', isDefault: true }], view: null, ...state })
++    const unused = (): never => { throw new Error('This section does not read global slot sources') }
++    const actions = { load: vi.fn(async () => {}), view: vi.fn(async () => {}), closeView: vi.fn(), makeDefault: vi.fn(async () => {}), close: vi.fn(), setChat: vi.fn(async () => {}), setLegacy: vi.fn(async () => {}) }
++    const props = { ...actions, usePanelInfo: unused, useSessions: unused, useSessionStatus: unused, useSessionRetainInfo: unused, useWorkspaces: unused, useResource: unused, ...allowAllAccess, useContextMenu: contextMenuHook(), ...responsiveHooks(), ...themeHooks(), useAgentPresetSection: bindSnapshotSelector(store), usePresetSettings: bindSnapshotSelector(presetSettings), t: key => translations.get(key) ?? key } as AgentPresetSectionProps
++    render(<AgentPresetSection {...props} />)
++    return actions
++  }
++  const states: readonly (readonly [string, Partial<AgentPresetSectionState>])[] = [
++    ['Chat is unset', { chatEnabled: undefined, legacyEnabled: false }],
++    ['Chat is explicitly off', { chatEnabled: false, legacyEnabled: false }],
++    ['only Chat is visible', { rows: [{ id: 'ptc', isDefault: true }, { id: 'chat', isDefault: false }], chatEnabled: true, legacyEnabled: false }],
++    ['only Legacy is visible', { rows: [{ id: 'ptc', isDefault: true }, { id: 'standard', isDefault: false }], chatEnabled: false, legacyEnabled: true }],
++    ['both modes are visible', { rows: [{ id: 'ptc', isDefault: true }, { id: 'chat', isDefault: false }, { id: 'standard', isDefault: false }], chatEnabled: true, legacyEnabled: true }],
++  ]
++  it.each(states)('shows the same non-interactive hint when %s', (_label, state) => {
++    const actions = renderSection(state)
++    const hint = screen.getByText(en.advancedSettingsHint)
++    expect(hint.tagName).toBe('P')
++    expect(hint.textContent).toBe(en.advancedSettingsHint)
++    expect(hint.closest('button, [role="switch"], [role="dialog"]')).toBeNull()
++    expect(screen.getByRole('button', { name: en.advancedSettings, expanded: false }).parentElement).toBe(hint.parentElement)
++    expect(actions.setChat).not.toHaveBeenCalled()
++    expect(actions.setLegacy).not.toHaveBeenCalled()
++  })
++  it('shows the hint only while the Advanced settings entry is rendered', () => {
++    renderSection({ chatEnabled: undefined, legacyEnabled: undefined })
++    expect(screen.queryByRole('button', { name: en.advancedSettings, expanded: false })).toBeNull()
++    expect(screen.queryByText(en.advancedSettingsHint)).toBeNull()
++  })
++})
+diff --git a/packages/client/ui-agent-preset/tests/locales.client.spec.ts b/packages/client/ui-agent-preset/tests/locales.client.spec.ts
+index fe809b9..bffc16e 100644
+--- a/packages/client/ui-agent-preset/tests/locales.client.spec.ts
++++ b/packages/client/ui-agent-preset/tests/locales.client.spec.ts
+@@ -48,6 +48,15 @@ describe('preset display copy', () => {
+     expect(bundle.presetStandardName).not.toContain(formerName)
+   })
+ 
++  it('defines the state-independent Advanced settings hint key in all eight locales', () => {
++    expect(zh.advancedSettingsHint).toBe('聊天模式、传统模式（原标准模式）可在「高级设置」中启用或关闭。')
++    for (const bundle of [en, zh, ja, es, fr, de, ru, pt]) {
++      expect(Object.prototype.hasOwnProperty.call(bundle, 'advancedSettingsHint')).toBe(true)
++      expect(typeof bundle.advancedSettingsHint).toBe('string')
++      expect(bundle.advancedSettingsHint.trim().length).toBeGreaterThan(0)
++    }
++  })
++
+   it('includes a complete expected result in every Japanese Agent Mode example', () => {
+     const examples = ja.guideAgentUsage.split(/^### /m).slice(1)
+     expect(examples).toHaveLength(3)
+diff --git a/packages/client/ui-agent-preset/tests/section.client.spec.tsx b/packages/client/ui-agent-preset/tests/section.client.spec.tsx
+index c6a2d5b..e31355b 100644
+--- a/packages/client/ui-agent-preset/tests/section.client.spec.tsx
++++ b/packages/client/ui-agent-preset/tests/section.client.spec.tsx
+@@ -435,3 +435,42 @@ it('renders descriptions and allows selection without resize observation', () =>
+   fireEvent.click(screen.getByRole('button', { name: `${en.setDefault}: Mine` }))
+   expect(actions.makeDefault).toHaveBeenCalledWith('mine')
+ })
++
++const ADVANCED_HINT_STATES: readonly (readonly [string, Partial<AgentPresetSectionState>])[] = [
++  ['Chat is unset', { rows: [{ id: 'ptc', isDefault: true }], chatEnabled: undefined, legacyEnabled: false }],
++  ['Chat is explicitly off', { rows: [{ id: 'ptc', isDefault: true }], chatEnabled: false, legacyEnabled: false }],
++  ['only Chat is visible', { rows: [{ id: 'ptc', isDefault: true }, { id: 'chat', isDefault: false }], chatEnabled: true, legacyEnabled: false }],
++  ['only Legacy is visible', { rows: [{ id: 'ptc', isDefault: true }, { id: 'standard', isDefault: false }], chatEnabled: false, legacyEnabled: true }],
++  ['both modes are visible', { rows: [{ id: 'ptc', isDefault: true }, { id: 'chat', isDefault: false }, { id: 'standard', isDefault: false }], chatEnabled: true, legacyEnabled: true }],
++]
++
++it.each(ADVANCED_HINT_STATES)('keeps one non-interactive Advanced settings hint when %s', (_label, state) => {
++  const actions = view(state)
++  const hint = screen.getByText(en.advancedSettingsHint)
++  expect(hint.tagName).toBe('P')
++  expect(hint.textContent).toBe(en.advancedSettingsHint)
++  expect(hint.getAttribute('role')).toBeNull()
++  expect(hint.closest('button, [role="switch"], [role="dialog"]')).toBeNull()
++  const trigger = screen.getByRole('button', { name: en.advancedSettings, expanded: false })
++  expect(hint.parentElement).toBe(trigger.parentElement)
++  const { panel } = openAdvancedSettings()
++  expect(screen.getByText(en.advancedSettingsHint)).toBe(hint)
++  expect(within(panel).queryByText(en.advancedSettingsHint)).toBeNull()
++  expect(actions.setChat).not.toHaveBeenCalled()
++  expect(actions.setLegacy).not.toHaveBeenCalled()
++  expect(actions.makeDefault).not.toHaveBeenCalled()
++})
++it('ties the Advanced settings hint to the Advanced settings entry instead of Chat visibility', () => {
++  view({ rows: [{ id: 'ptc', isDefault: true }], chatEnabled: undefined, legacyEnabled: undefined })
++  expect(screen.queryByRole('button', { name: en.advancedSettings, expanded: false })).toBeNull()
++  expect(screen.queryByText(en.advancedSettingsHint)).toBeNull()
++  cleanup()
++  view({ rows: [{ id: 'ptc', isDefault: true }], chatEnabled: false, legacyEnabled: undefined }, undefined, undefined, { locale: zh })
++  expect(screen.queryByText(zh.presetChatName)).toBeNull()
++  expect(screen.getByRole('button', { name: zh.advancedSettings, expanded: false })).toBeTruthy()
++  expect(screen.getByText('聊天模式、传统模式（原标准模式）可在「高级设置」中启用或关闭。').tagName).toBe('P')
++})
++it.each([en, zh, ja, es, fr, de, ru, pt])('renders the Advanced settings hint for every locale bundle', (locale) => {
++  view({ rows: [{ id: 'ptc', isDefault: true }], chatEnabled: false, legacyEnabled: false }, undefined, undefined, { locale })
++  expect(screen.getByText(locale.advancedSettingsHint).tagName).toBe('P')
++})
